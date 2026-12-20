@@ -274,3 +274,14 @@ html.yalda body::after{content:"";position:fixed;inset:0;z-index:0;pointer-event
 html.yalda body::before{opacity:.05}
 html.yalda .panel{background:rgba(106,10,21,.88)}
 html.yalda.yalda .hero{color:#FFF3EE;background:linear-gradient(270deg,rgba(74,0,8,.93) 22%,rgba(74,0,8,.5) 52%,rgba(74,0,8,0) 82%),url(../img/yalda.jpg) left center/auto 140% no-repeat,#6A0A15}
+
+/* ---------- Dey 18-19 theme: black + tricolor ribbon ---------- */
+html.dey.dey{
+  --bg:#000;--bg-2:#0E0E0E;--surface:#141414;--surface-2:#1E1E1E;--ink:#F6F2EA;--ink-2:#BDB4A0;--line:#3A3220;
+  --accent:#E8C45A;--accent-2:#D4A82E;--on-accent:#1A1200;--gold:#E8C45A;--gold-soft:#5A4410;--red:#FF6B5E;
+  --c-ancient:#E3B24E;--c-kings:#8FB8DA;--c-royal:#40E0D0;--c-hist:#D7B58A;--c-nat:#6FCDB5;--c-culture:#C3A6E8;--c-relig:#93D17F;--c-intl:#9FB2C4;--c-personal:#F48FB1;--c-martyr:#FF6F6F;
+  --shadow:0 1px 2px rgba(0,0,0,.6),0 6px 18px rgba(0,0,0,.6);color-scheme:dark}
+html.dey body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(../img/dey.jpg) center 62%/min(92vw,430px) auto no-repeat;opacity:.38}
+html.dey body::before{opacity:0}
+html.dey .panel{background:rgba(20,20,20,.9)}
+html.dey.dey .hero{color:#F6F2EA;background:linear-gradient(270deg,rgba(0,0,0,.92) 30%,rgba(0,0,0,.25) 100%),url(../img/dey.jpg) left center/auto 125% no-repeat,#000}

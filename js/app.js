@@ -42,11 +42,17 @@ function yaldaOn(){
   if(S.yaldaBg===0)return false;
   var p=Cal.j2p(Cal.todayJ());return p.m===9&&p.d===30;
 }
+/* 18 & 19 Dey memorial theme: automatic every year (or ?dey=1 to preview) */
+function deyOn(){
+  if(/[?&]dey=1(&|$)/.test(location.search))return true;
+  if(S.deyBg===0)return false;
+  var p=Cal.j2p(Cal.todayJ());return p.m===10&&(p.d===18||p.d===19);
+}
 function applyNowruz(){
-  var r=document.documentElement,y=yaldaOn();
-  r.classList.toggle('nowruz',!y&&nowruzOn());r.classList.toggle('yalda',y);
+  var r=document.documentElement,y=yaldaOn(),d=!y&&deyOn();
+  r.classList.toggle('nowruz',!y&&!d&&nowruzOn());r.classList.toggle('yalda',y);r.classList.toggle('dey',d);
   try{var ms=document.querySelectorAll('meta[name="theme-color"]');
-    ms.forEach(function(m){if(!m.hasAttribute('data-orig'))m.setAttribute('data-orig',m.getAttribute('content'));m.setAttribute('content',y?'#4A0008':m.getAttribute('data-orig'))})}catch(e){}
+    ms.forEach(function(m){if(!m.hasAttribute('data-orig'))m.setAttribute('data-orig',m.getAttribute('content'));m.setAttribute('content',y?'#4A0008':d?'#000000':m.getAttribute('data-orig'))})}catch(e){}
 }
 function applyTheme(){applyNowruz();var r=document.documentElement;if(S.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.theme)}
 
@@ -775,7 +781,7 @@ function vSettings(){
     '<p class="label" style="margin-top:14px">ارقام</p><div class="seg" role="group"><button data-a="digits" data-v="fa" aria-pressed="'+(S.digits==='fa')+'">فارسی ۱۲۳</button><button data-a="digits" data-v="lat" aria-pressed="'+(S.digits==='lat')+'">لاتین 123</button></div>'+
     '<p class="label" style="margin-top:14px">آغاز هفته</p><div class="seg" role="group"><button data-a="wstart" data-v="0" aria-pressed="'+(S.weekStart===0)+'">شنبه</button><button data-a="wstart" data-v="1" aria-pressed="'+(S.weekStart===1)+'">یکشنبه</button><button data-a="wstart" data-v="2" aria-pressed="'+(S.weekStart===2)+'">دوشنبه</button></div>'+
     '<p class="label" style="margin-top:14px">منطقهٔ زمانی فازهای ماه</p><div class="seg" role="group"><button data-a="tz" data-v="device" aria-pressed="'+(S.tz==='device')+'">ساعت دستگاه</button><button data-a="tz" data-v="tehran" aria-pressed="'+(S.tz==='tehran')+'">وقت تهران</button></div>'+
-    '<div style="margin-top:8px">'+sw('showG','نمایش تاریخ میلادی در خانه‌ها',S.showG)+sw('showMoon','نمایش ماه و فازها',S.showMoon)+sw('showHijri','نمایش تاریخ قمری در بالای صفحه',S.showHijri)+sw('nowruzBg','پس‌زمینهٔ نوروزی (از ۲۵ اسفند تا ۱۳ فروردین)',S.nowruzBg!==0)+sw('yaldaBg','تم شب یلدا (روز ۳۰ آذر)',S.yaldaBg!==0)+'</div></section>';
+    '<div style="margin-top:8px">'+sw('showG','نمایش تاریخ میلادی در خانه‌ها',S.showG)+sw('showMoon','نمایش ماه و فازها',S.showMoon)+sw('showHijri','نمایش تاریخ قمری در بالای صفحه',S.showHijri)+sw('nowruzBg','پس‌زمینهٔ نوروزی (از ۲۵ اسفند تا ۱۳ فروردین)',S.nowruzBg!==0)+sw('yaldaBg','تم شب یلدا (روز ۳۰ آذر)',S.yaldaBg!==0)+sw('deyBg','تم ۱۸ و ۱۹ دی',S.deyBg!==0)+'</div></section>';
   h+='<section class="panel"><p class="label">دسته‌های مناسبت</p><div class="chips">'+Ev.CAT_ORDER.map(function(k){return '<button class="chip" data-a="cat" data-k="'+k+'" aria-pressed="'+!!S.cats[k]+'"><i class="dot '+k+'"></i>'+Ev.CATS[k].n+'</button>'}).join('')+'</div>'+
     '<p class="note">مناسبت‌های مربوط به پس از ۱۳۵۷ در این برنامه نیست. دسته‌های «مذهبی (قمری)» و «جهانی» به‌صورت پیش‌فرض خاموش‌اند.</p></section>';
   h+='<section class="panel"><p class="label">خروجی و پشتیبان</p><div class="row tight"><button class="btn sm" data-a="ics">خروجی برای تقویم گوشی (ICS)</button><button class="btn ghost sm" data-a="bk-export">پشتیبان یادداشت‌ها</button><label class="btn ghost sm" for="bk-file" style="display:inline-flex;align-items:center">بازیابی<input type="file" id="bk-file" accept=".json,application/json" hidden></label></div>'+
@@ -925,7 +931,7 @@ function act(a,el,ev){
     case 'digits':S.digits=d.v;saveS();render(true);break;
     case 'wstart':S.weekStart=+d.v;saveS();render(true);break;
     case 'tz':S.tz=d.v;saveS();render(true);break;
-    case 'set':S[d.k]=el.checked?1:0;saveS();if(d.k==='nowruzBg'||d.k==='yaldaBg')applyNowruz();Ev.clearCache();render(true);break;
+    case 'set':S[d.k]=el.checked?1:0;saveS();if(d.k==='nowruzBg'||d.k==='yaldaBg'||d.k==='deyBg')applyNowruz();Ev.clearCache();render(true);break;
     case 'install':if(installEv){installEv.prompt();installEv=null;render(true)}break;
     case 'share-day':shareText(+d.j);break;
     case 'add-p':personalSheet({j:d.j?+d.j:(st.sel||today),task:!!d.task});break;
