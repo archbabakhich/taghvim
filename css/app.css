@@ -263,3 +263,14 @@ html.nowruz body::after{content:"";position:fixed;inset:0;z-index:0;pointer-even
 html.nowruz body::before{opacity:.05}
 :root[data-theme="dark"].nowruz body::after{opacity:.16}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]).nowruz body::after{opacity:.16}}
+
+/* ---------- Yalda theme (30 Azar): ruby red + pomegranate ---------- */
+html.yalda.yalda{
+  --bg:#4A0008;--bg-2:#5C0510;--surface:#6A0A15;--surface-2:#7C1220;--ink:#FFF3EE;--ink-2:#F2C6C0;--line:#A33442;
+  --accent:#FFC9B8;--accent-2:#FFA894;--on-accent:#4A0008;--gold:#FFD58A;--gold-soft:#7A3A1A;--red:#FF9A90;
+  --c-ancient:#FFD58A;--c-kings:#9CC3E6;--c-royal:#40E0D0;--c-hist:#E8C9A0;--c-nat:#7FD9BF;--c-culture:#D2B8F0;--c-relig:#A5DB92;--c-intl:#B0C2D4;--c-personal:#FFA3C3;--c-martyr:#FF8A8A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);color-scheme:dark}
+html.yalda body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#7A0A18 0,var(--bg) 40%)}
+html.yalda body::before{opacity:.05}
+html.yalda .panel{background:rgba(106,10,21,.88)}
+html.yalda.yalda .hero{color:#FFF3EE;background:linear-gradient(270deg,rgba(74,0,8,.93) 22%,rgba(74,0,8,.5) 52%,rgba(74,0,8,0) 82%),url(../img/yalda.jpg) left center/auto 140% no-repeat,#6A0A15}
